@@ -129,8 +129,8 @@ f.addEventListener('submit', async e => {
   const btn = $('send'); btn.disabled = true; btn.textContent = '送出中…';
   try {
     if (!SCRIPT_URL.startsWith('https://')) throw new Error('nourl');
-    await fetch(SCRIPT_URL, { method: 'POST', mode: 'no-cors',
-      body: new URLSearchParams({ name, count: String(count), note: $('note').value.trim() }) });
+    const qs = new URLSearchParams({ name, count: String(count), note: $('note').value.trim(), t: Date.now() });
+    await fetch(SCRIPT_URL + '?' + qs, { method: 'GET', mode: 'no-cors', cache: 'no-store' });
     f.classList.remove('on'); $('done').classList.add('on');
     $('doneMsg').textContent = `${name}，共 ${count} 位，我們 1/23 見！`;
   } catch (x) {
